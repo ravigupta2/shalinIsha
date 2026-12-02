@@ -1,0 +1,189 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shalin & Isha//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Shalin & Isha Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:si-ganesh-sthapna@ravicorporation.in
+DTSTAMP:20261127T000000Z
+DTSTART:20270126T043000Z
+DTEND:20270126T063000Z
+SUMMARY:Shalin & Isha – Ganesh Sthapna / Mandap Muhrat
+LOCATION:Kesar Bagh Palace\, Chittorgarh\, Village - Barada\, Near Kendriy
+ a Vidhyalya - 312001
+DESCRIPTION:Ganesh Sthapna and Mandap Muhrat.
+URL:{{invitationUrl}}
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Shalin & Isha – Ganesh Sthapna / Mandap Muhrat tomorrow (10:
+ 00 am)
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT45M
+ACTION:DISPLAY
+DESCRIPTION:Shalin & Isha – Ganesh Sthapna / Mandap Muhrat in 45 minutes
+  (10:00 am)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:si-haldi@ravicorporation.in
+DTSTAMP:20261127T000000Z
+DTSTART:20270126T073000Z
+DTEND:20270126T103000Z
+SUMMARY:Shalin & Isha – A Carnival of Colours (Haldi)
+LOCATION:Kesar Bagh Palace\, Chittorgarh\, Village - Barada\, Near Kendriy
+ a Vidhyalya - 312001
+DESCRIPTION:A Carnival of Colours (Haldi)\, followed by lunch.
+URL:{{invitationUrl}}
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Shalin & Isha – A Carnival of Colours (Haldi) tomorrow (1:00
+  pm)
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT45M
+ACTION:DISPLAY
+DESCRIPTION:Shalin & Isha – A Carnival of Colours (Haldi) in 45 minutes 
+ (1:00 pm)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:si-sangeet@ravicorporation.in
+DTSTAMP:20261127T000000Z
+DTSTART:20270126T140000Z
+DTEND:20270126T180000Z
+SUMMARY:Shalin & Isha – Midnight Masquerade (Sangeet)
+LOCATION:Kesar Bagh Palace\, Chittorgarh\, Village - Barada\, Near Kendriy
+ a Vidhyalya - 312001
+DESCRIPTION:Midnight Masquerade (Sangeet)\, 7:30 pm onwards\, followed by 
+ dinner.
+URL:{{invitationUrl}}
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Shalin & Isha – Midnight Masquerade (Sangeet) tomorrow (7:30
+  pm)
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT45M
+ACTION:DISPLAY
+DESCRIPTION:Shalin & Isha – Midnight Masquerade (Sangeet) in 45 minutes 
+ (7:30 pm)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:si-baraat@ravicorporation.in
+DTSTAMP:20261127T000000Z
+DTSTART:20270127T033000Z
+DTEND:20270127T053000Z
+SUMMARY:Shalin & Isha – Barat
+LOCATION:Kesar Bagh Palace\, Chittorgarh\, Village - Barada\, Near Kendriy
+ a Vidhyalya - 312001
+DESCRIPTION:Barat.
+URL:{{invitationUrl}}
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Shalin & Isha – Barat tomorrow (9:00 am)
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT45M
+ACTION:DISPLAY
+DESCRIPTION:Shalin & Isha – Barat in 45 minutes (9:00 am)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:si-hastmelap@ravicorporation.in
+DTSTAMP:20261127T000000Z
+DTSTART:20270127T053000Z
+DTEND:20270127T080000Z
+SUMMARY:Shalin & Isha – The Royal Vows (Hastmelap)
+LOCATION:Kesar Bagh Palace\, Chittorgarh\, Village - Barada\, Near Kendriy
+ a Vidhyalya - 312001
+DESCRIPTION:The Royal Vows (Hastmelap)\, followed by lunch.
+URL:{{invitationUrl}}
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Shalin & Isha – The Royal Vows (Hastmelap) tomorrow (11:00 a
+ m)
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT45M
+ACTION:DISPLAY
+DESCRIPTION:Shalin & Isha – The Royal Vows (Hastmelap) in 45 minutes (11
+ :00 am)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:si-grahshanti@ravicorporation.in
+DTSTAMP:20261127T000000Z
+DTSTART:20270127T090000Z
+DTEND:20270127T110000Z
+SUMMARY:Shalin & Isha – Grahshanti
+LOCATION:Kesar Bagh Palace\, Chittorgarh\, Village - Barada\, Near Kendriy
+ a Vidhyalya - 312001
+DESCRIPTION:Grahshanti.
+URL:{{invitationUrl}}
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Shalin & Isha – Grahshanti tomorrow (2:30 pm)
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT45M
+ACTION:DISPLAY
+DESCRIPTION:Shalin & Isha – Grahshanti in 45 minutes (2:30 pm)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:si-gala-dinner@ravicorporation.in
+DTSTAMP:20261127T000000Z
+DTSTART:20270127T143000Z
+DTEND:20270127T180000Z
+SUMMARY:Shalin & Isha – The Grand Finale – Gala Dinner
+LOCATION:Kesar Bagh Palace\, Chittorgarh\, Village - Barada\, Near Kendriy
+ a Vidhyalya - 312001
+DESCRIPTION:The Grand Finale – Gala Dinner\, 8:00 pm onwards. An evening
+  to raise a toast to new beginnings.
+URL:{{invitationUrl}}
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Shalin & Isha – The Grand Finale – Gala Dinner tomorrow (8
+ :00 pm)
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT45M
+ACTION:DISPLAY
+DESCRIPTION:Shalin & Isha – The Grand Finale – Gala Dinner in 45 minut
+ es (8:00 pm)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:si-reception@ravicorporation.in
+DTSTAMP:20261127T000000Z
+DTSTART:20270131T140000Z
+DTEND:20270131T173000Z
+SUMMARY:Shalin & Isha – Wedding Reception
+LOCATION:Adenium (SUVIK)\, Bharuch\, Gujarat
+DESCRIPTION:Wedding Reception\, 7:30 p.m. onwards.
+URL:{{invitationUrl}}
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Shalin & Isha – Wedding Reception tomorrow (7:30 pm)
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT45M
+ACTION:DISPLAY
+DESCRIPTION:Shalin & Isha – Wedding Reception in 45 minutes (7:30 pm)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

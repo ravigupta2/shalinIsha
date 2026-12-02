@@ -133,3 +133,37 @@
   .wardrobe-scroll::after { display: none; }
   .wardrobe-scroll-stage { position: relative; top: auto; }
 }
+
+/* Blush and mint invitation */
+.theme-blush .date-section,
+.theme-blush .celebration {
+  background: var(--pale);
+  color: var(--ink);
+}
+
+.theme-blush .date-section .section-intro p,
+.theme-blush .date-section .tiny-label,
+.theme-blush .date-section .scratch-controls small,
+.theme-blush .celebration > .section-intro .tiny-label,
+.theme-blush .celebration > .section-intro p {
+  color: var(--ink);
+}
+
+.theme-blush .date-section .scratch-star {
+  color: var(--primary);
+}
+
+.theme-blush .date-section .text-button {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.theme-blush .wardrobe {
+  background: var(--paper);
+}
+
+.theme-blush .ribbon,
+.theme-blush .celebration .light-button {
+  background: var(--ink);
+  color: #fff8f0;
+}

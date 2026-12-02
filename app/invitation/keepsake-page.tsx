@@ -1,16 +1,22 @@
+import type { Metadata } from "next";
 import Script from "next/script";
-import { celebrationStarts, palace, reception, wardrobe, weddingDays } from "./wedding";
+import { celebrationStarts, palace, reception, wardrobe, weddingDays } from "../wedding";
+import { getInvitationUrl } from "./site-url";
 
 const assets = "/celebration-invites/petal-and-post/assets";
 
+const soundtracks = {
+  midnight: "/invitation/audio/mangalayam.m4a?v=3",
+  blush: "/invitation/audio/tu-hai-meri.mp3",
+};
+
 const invitation = {
-  theme: "midnight",
   occasion: "wedding",
   studio: false,
   reception,
   weddingDays,
   photo: "/images/shalin-isha-pavilion.webp",
-  music: "/audio/our-forever.m4a",
+  autoplayMusic: true,
   data: {
     names: "Shalin & Isha",
     date: celebrationStarts.slice(0, 16),
@@ -25,12 +31,18 @@ const invitation = {
   },
 };
 
-export default function InvitationPage() {
+export async function generateKeepsakeMetadata(): Promise<Metadata> {
+  return { alternates: { canonical: await getInvitationUrl() } };
+}
+
+export function KeepsakePage({ theme }: { theme: keyof typeof soundtracks }) {
+  const config = { ...invitation, theme, music: soundtracks[theme] };
+
   return (
     <>
       <link rel="stylesheet" href={assets + "/invitation.css"} />
       <script type="application/json" id="celebration-config"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(invitation).replace(/</g, "\\u003c") }} />
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(config).replace(/</g, "\\u003c") }} />
       <div id="root" />
       <Script src={assets + "/index-BlIkZzrQ.js"} type="module" />
     </>

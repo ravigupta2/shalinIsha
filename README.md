@@ -9,9 +9,19 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+- [New invitation](http://localhost:3000/) at `/`
+- [Original invitation](http://localhost:3000/v2) at `/v2`
+- [Blush and mint invitation](http://localhost:3000/v3) at `/v3`
 
-## Current invitation sections
+`NEXT_PUBLIC_SITE_URL` can specify the production site URL for previews and shared links. By default, both use the requested site URL.
+
+## AI crawler access
+
+Guests can open all three routes directly. Identified AI crawlers receive a 403 response by default. To allow one request, set `INVITATION_CRAWLER_KEY` in the deployment environment and send its value in the `god` query parameter. Keep links containing the override private.
+
+`robots.txt` covers the listed crawlers and AI usage controls. An agent that identifies itself as an ordinary browser can still access the public site.
+
+## Original invitation sections
 
 - Illustrated palace cover and an opening invitation card
 - A letter telling Shalin and Isha’s story, alongside their pavilion photograph
@@ -24,7 +34,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 The January 26–27 schedule and wardrobe guide use Isha’s latest notes. Venue, family and reception details come from the existing wedding invitation. The palace illustration was created for this site, and the couple portrait is an illustrated treatment of their supplied photo.
 
-The site plays “Our Forever,” an original flute and plucked-string instrumental. The reel uses the supplied wedding clip as its soundtrack. The portrait reel animates the same seven PDF cards with slow camera moves, soft crossfades, and a music fade at the end.
+The main and original invitations play “Mangalayam.” The blush and mint invitation plays “Tu Hai Meri.” The reel uses the supplied wedding clip as its soundtrack. The portrait reel animates the same seven PDF cards with slow camera moves, soft crossfades, and a music fade at the end.
 
 ## Deliverables
 
