@@ -16,24 +16,23 @@ window.SITE = {
   /*
    * Calendar reminders, one per event. Times are IST ("YYYY-MM-DDTHH:MM").
    * Phone reminders: 1 day before and 45 minutes before (in the .ics files).
-   * After changing anything here, run:  python tools/make_ics.py
-   * (it rebuilds public/cal/*.ics from this list).
+   * Keep the calendar template in app/invitation in sync with these times.
    * EVENTS-JSON-START */
   EVENTS: [
     { "id": "ganesh-sthapna", "day": "day1", "title": "Ganesh Sthapna / Mandap Muhrat",
       "start": "2027-01-26T10:00", "end": "2027-01-26T12:00", "venue": "palace",
       "details": "Ganesh Sthapna and Mandap Muhrat." },
     { "id": "haldi", "day": "day1", "title": "A Carnival of Colours (Haldi)",
-      "start": "2027-01-26T13:00", "end": "2027-01-26T16:00", "venue": "palace",
+      "start": "2027-01-26T12:30", "end": "2027-01-26T16:00", "venue": "palace",
       "details": "A Carnival of Colours (Haldi), followed by lunch." },
     { "id": "sangeet", "day": "day1", "title": "Midnight Masquerade (Sangeet)", "onwards": true,
       "start": "2027-01-26T19:30", "end": "2027-01-26T23:30", "venue": "palace",
       "details": "Midnight Masquerade (Sangeet), 7:30 pm onwards, followed by dinner." },
-    { "id": "baraat", "day": "day2", "title": "Barat",
+    { "id": "baraat", "day": "day2", "title": "Baraat",
       "start": "2027-01-27T09:00", "end": "2027-01-27T11:00", "venue": "palace",
-      "details": "Barat." },
+      "details": "Baraat." },
     { "id": "hastmelap", "day": "day2", "title": "The Royal Vows (Hastmelap)",
-      "start": "2027-01-27T11:00", "end": "2027-01-27T13:30", "venue": "palace",
+      "start": "2027-01-27T11:30", "end": "2027-01-27T13:30", "venue": "palace",
       "details": "The Royal Vows (Hastmelap), followed by lunch." },
     { "id": "grahshanti", "day": "day2", "title": "Grahshanti",
       "start": "2027-01-27T14:30", "end": "2027-01-27T16:30", "venue": "palace",

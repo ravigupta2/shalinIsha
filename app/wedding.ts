@@ -12,16 +12,16 @@ export const palace = {
 export const reception = {
   date: "2027-01-31",
   time: "2027-01-31T19:30:00+05:30",
-  venue: "Adrenium (Suvik)",
+  venue: "Adenium (SUVIK)",
   city: "Bharuch, Gujarat",
-  map: "https://www.google.com/maps/search/?api=1&query=Adrenium+Suvik+Bharuch+Gujarat",
+  map: "https://www.google.com/maps/search/?api=1&query=Adenium+SUVIK+Bharuch+Gujarat",
 };
 
 const celebrations = {
   carnival: {
     event: "Day 1 · Carnival",
-    start: "2027-01-26T13:00:00+05:30",
-    time: "1:00 pm",
+    start: "2027-01-26T12:30:00+05:30",
+    time: "12:30 pm",
     title: "Pastel Paradise",
     subtitle: "A Carnival of Colours",
     dressCode: "Pastel Dreamscape",
@@ -60,8 +60,8 @@ const celebrations = {
   },
   wedding: {
     event: "Day 2 · Wedding",
-    start: "2027-01-27T11:00:00+05:30",
-    time: "11:00 am",
+    start: "2027-01-27T11:30:00+05:30",
+    time: "11:30 am",
     title: "The Royal Vows",
     subtitle: "A Timeless Indian Celebration",
     dressCode: "Ethnic Elegance",
@@ -77,8 +77,8 @@ const celebrations = {
   },
   gala: {
     event: "Day 2 · Gala Dinner",
-    start: "2027-01-27T19:30:00+05:30",
-    time: "7:30 pm",
+    start: "2027-01-27T20:00:00+05:30",
+    time: "8:00 pm",
     title: "An Evening to Remember",
     subtitle: "",
     dressCode: "Black Tie Affair",
@@ -118,9 +118,9 @@ export const weddingDays: { date: string; day: string; events: WeddingEvent[] }[
     date: "2027-01-26",
     day: "Tuesday, 26 January",
     events: [
-      { start: celebrationStarts, time: "10:00 am onwards", title: "Ganesh Pujan & Kalash" },
-      scheduledCelebration(celebrations.carnival, "Carnival"),
-      scheduledCelebration(celebrations.sangeet, "Sangeet"),
+      { start: celebrationStarts, time: "10:00 am", title: "Ganesh Sthapna / Mandap Muhrat" },
+      scheduledCelebration(celebrations.carnival, "Haldi Carnival", "Followed by lunch"),
+      scheduledCelebration(celebrations.sangeet, "Sangeet", "Followed by dinner"),
     ],
   },
   {
@@ -128,7 +128,8 @@ export const weddingDays: { date: string; day: string; events: WeddingEvent[] }[
     day: "Wednesday, 27 January",
     events: [
       { start: "2027-01-27T09:00:00+05:30", time: "9:00 am", title: "Baraat" },
-      scheduledCelebration(celebrations.wedding, "Varmala & Pheras"),
+      scheduledCelebration(celebrations.wedding, "Hastmelap", "Followed by lunch"),
+      { start: "2027-01-27T14:30:00+05:30", time: "2:30 pm", title: "Grahshanti" },
       scheduledCelebration(celebrations.gala, "Gala Dinner", "An evening to raise a toast to new beginnings."),
     ],
   },

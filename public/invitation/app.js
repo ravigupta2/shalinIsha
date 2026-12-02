@@ -490,10 +490,10 @@
       // Celebrations the guest will be present for, worked out from their arrival date
       const PROGRAMME = [
         ["2027-01-26", "Tue 26 Jan", "10:00 am", "Ganesh Sthapna / Mandap Muhrat"],
-        ["2027-01-26", "Tue 26 Jan", "1:00 pm", "A Carnival of Colours – Haldi (followed by lunch)"],
+        ["2027-01-26", "Tue 26 Jan", "12:30 pm", "A Carnival of Colours – Haldi (followed by lunch)"],
         ["2027-01-26", "Tue 26 Jan", "7:30 pm onwards", "Midnight Masquerade – Sangeet (followed by dinner)"],
-        ["2027-01-27", "Wed 27 Jan", "9:00 am", "Barat"],
-        ["2027-01-27", "Wed 27 Jan", "11:00 am", "The Royal Vows – Hastmelap (followed by lunch)"],
+        ["2027-01-27", "Wed 27 Jan", "9:00 am", "Baraat"],
+        ["2027-01-27", "Wed 27 Jan", "11:30 am", "The Royal Vows – Hastmelap (followed by lunch)"],
         ["2027-01-27", "Wed 27 Jan", "2:30 pm", "Grahshanti"],
         ["2027-01-27", "Wed 27 Jan", "8:00 pm onwards", "The Grand Finale – Gala Dinner"],
         ["2027-01-31", "Sun 31 Jan", "7:30 pm onwards", "Wedding Reception – Adenium (SUVIK), Bharuch"]

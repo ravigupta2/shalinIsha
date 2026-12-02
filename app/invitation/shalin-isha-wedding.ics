@@ -32,8 +32,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:si-haldi@ravicorporation.in
-DTSTAMP:20261127T000000Z
-DTSTART:20270126T073000Z
+DTSTAMP:20261202T000000Z
+SEQUENCE:1
+DTSTART:20270126T070000Z
 DTEND:20270126T103000Z
 SUMMARY:Shalin & Isha – A Carnival of Colours (Haldi)
 LOCATION:Kesar Bagh Palace\, Chittorgarh\, Village - Barada\, Near Kendriy
@@ -43,14 +44,14 @@ URL:{{invitationUrl}}
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Shalin & Isha – A Carnival of Colours (Haldi) tomorrow (1:00
+DESCRIPTION:Shalin & Isha – A Carnival of Colours (Haldi) tomorrow (12:30
   pm)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT45M
 ACTION:DISPLAY
-DESCRIPTION:Shalin & Isha – A Carnival of Colours (Haldi) in 45 minutes 
- (1:00 pm)
+DESCRIPTION:Shalin & Isha – A Carnival of Colours (Haldi) in 45 minutes (
+ 12:30 pm)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -79,29 +80,31 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:si-baraat@ravicorporation.in
-DTSTAMP:20261127T000000Z
+DTSTAMP:20261202T000000Z
+SEQUENCE:1
 DTSTART:20270127T033000Z
 DTEND:20270127T053000Z
-SUMMARY:Shalin & Isha – Barat
+SUMMARY:Shalin & Isha – Baraat
 LOCATION:Kesar Bagh Palace\, Chittorgarh\, Village - Barada\, Near Kendriy
  a Vidhyalya - 312001
-DESCRIPTION:Barat.
+DESCRIPTION:Baraat.
 URL:{{invitationUrl}}
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Shalin & Isha – Barat tomorrow (9:00 am)
+DESCRIPTION:Shalin & Isha – Baraat tomorrow (9:00 am)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT45M
 ACTION:DISPLAY
-DESCRIPTION:Shalin & Isha – Barat in 45 minutes (9:00 am)
+DESCRIPTION:Shalin & Isha – Baraat in 45 minutes (9:00 am)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:si-hastmelap@ravicorporation.in
-DTSTAMP:20261127T000000Z
-DTSTART:20270127T053000Z
+DTSTAMP:20261202T000000Z
+SEQUENCE:1
+DTSTART:20270127T060000Z
 DTEND:20270127T080000Z
 SUMMARY:Shalin & Isha – The Royal Vows (Hastmelap)
 LOCATION:Kesar Bagh Palace\, Chittorgarh\, Village - Barada\, Near Kendriy
@@ -111,14 +114,14 @@ URL:{{invitationUrl}}
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Shalin & Isha – The Royal Vows (Hastmelap) tomorrow (11:00 a
- m)
+DESCRIPTION:Shalin & Isha – The Royal Vows (Hastmelap) tomorrow (11:30 am
+ )
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT45M
 ACTION:DISPLAY
-DESCRIPTION:Shalin & Isha – The Royal Vows (Hastmelap) in 45 minutes (11
- :00 am)
+DESCRIPTION:Shalin & Isha – The Royal Vows (Hastmelap) in 45 minutes (11:
+ 30 am)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT

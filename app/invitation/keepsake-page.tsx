@@ -16,6 +16,7 @@ const invitation = {
   reception,
   weddingDays,
   photo: "/images/shalin-isha-pavilion.webp",
+  calendarUrl: "/cal/shalin-isha-wedding.ics",
   autoplayMusic: true,
   data: {
     names: "Shalin & Isha",
