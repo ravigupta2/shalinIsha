@@ -322,6 +322,7 @@ export function DateReveal() {
 }
 
 const looks: Record<string, readonly string[]> = {
+  mandap: ["Banarasi saree", "Kurta with a Nehru jacket"],
   pastel: ["Pastel lehenga", "Soft-toned kurta", "Light festive separates"],
   midnight: ["Sequined saree", "Velvet bandhgala", "Metallic eveningwear"],
   royal: ["Traditional saree", "Embroidered lehenga", "Classic sherwani"],
@@ -398,7 +399,7 @@ export function WardrobePlanner() {
         ))}
       </div>
 
-      {wardrobe.map(({ event: label, theme, title, subtitle, dressCode, description, palette }, index) => (
+      {wardrobe.map(({ event: label, theme, title, dressCode, description, palette }, index) => (
         <article
           key={theme}
           id={`wardrobe-panel-${theme}`}
@@ -413,13 +414,14 @@ export function WardrobePlanner() {
               <div className="ornament" aria-hidden="true"><span>✦</span></div>
               <p className="eyebrow">{label}</p>
               <h3>{title}</h3>
-              <p>{subtitle}</p>
             </div>
           </div>
           <div className="wardrobe-copy">
-            <p className="eyebrow">Dress code</p>
-            <h4>{dressCode}</h4>
-            <p>{description}</p>
+            {dressCode && <>
+              <p className="eyebrow">Dress code</p>
+              <h4>{dressCode}</h4>
+            </>}
+            {description && <p>{description}</p>}
             {palette.length > 0 && (
               <ul className="swatches" aria-label="Suggested colours">
                 {palette.map(([color, hex]) => <li key={color}><span style={{ background: hex }} />{color}</li>)}

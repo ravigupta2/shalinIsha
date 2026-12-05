@@ -18,14 +18,29 @@ export const reception = {
 };
 
 const celebrations = {
+  mandap: {
+    event: "Day 1 · Mandap Muhurat",
+    start: celebrationStarts,
+    time: "10:00 am",
+    title: "Traditional Indian",
+    dressCode: "",
+    description: "",
+    palette: [],
+    outfits: [
+      { tag: "Women", name: "Banarasi saree", image: "royal-women.webp",
+        description: "Pair a Banarasi saree with gold earrings for the morning ceremony." },
+      { tag: "Men", name: "Kurta with a Nehru jacket", image: "pastel-men.webp",
+        description: "Wear a kurta with a floral Nehru jacket and juttis." },
+    ],
+    theme: "mandap",
+  },
   carnival: {
     event: "Day 1 · Carnival",
     start: "2027-01-26T12:30:00+05:30",
     time: "12:30 pm",
     title: "Pastel Paradise",
-    subtitle: "A Carnival of Colours",
-    dressCode: "Pastel Dreamscape",
-    description: "Blush, powder blue, lilac, mint, butter yellow and peach. Think dreamy pastels, playful silhouettes and effortless festive glamour.",
+    dressCode: "Pastel Palette",
+    description: "Soft and dreamy.",
     palette: [
       ["Blush", "#dfaeb5"], ["Powder blue", "#aabfd8"], ["Lilac", "#c2aed5"],
       ["Mint", "#a4c6b3"], ["Butter yellow", "#ead28c"], ["Peach", "#e8af94"],
@@ -42,10 +57,9 @@ const celebrations = {
     event: "Day 1 · Sangeet",
     start: "2027-01-26T19:30:00+05:30",
     time: "7:30 pm onwards",
-    title: "Midnight Masquerade",
-    subtitle: "An Affair of Glitz & Glam",
-    dressCode: "Glitter After Dark",
-    description: "Black, wine, emerald, midnight blue, metallics and sequins. Bring on the shimmer, sparkle and statement looks.",
+    title: "DJ Night",
+    dressCode: "All That Glitters",
+    description: "Bring your shimmer and your best dance moves.",
     palette: [
       ["Black", "#26232a"], ["Wine", "#732e4e"], ["Emerald", "#215b4d"],
       ["Midnight blue", "#273351"], ["Gold metallic", "#b59259"], ["Silver metallic", "#b7b3bd"],
@@ -63,9 +77,8 @@ const celebrations = {
     start: "2027-01-27T11:30:00+05:30",
     time: "11:30 am",
     title: "The Royal Vows",
-    subtitle: "A Timeless Indian Celebration",
-    dressCode: "Ethnic Elegance",
-    description: "Traditional Indian attire, rich craftsmanship, sarees, lehengas, sherwanis and timeless ethnic ensembles.",
+    dressCode: "Royal Traditional",
+    description: "Think rich colours and timeless grandeur.",
     palette: [],
     outfits: [
       { tag: "Women", name: "Garnet Banarasi saree",
@@ -79,10 +92,9 @@ const celebrations = {
     event: "Day 2 · Gala Dinner",
     start: "2027-01-27T20:00:00+05:30",
     time: "8:00 pm",
-    title: "An Evening to Remember",
-    subtitle: "",
-    dressCode: "Black Tie Affair",
-    description: "Elegant gowns, tuxedos, sophisticated suits and elevated evening wear. Think understated luxury.",
+    title: "Modern Elegance",
+    dressCode: "",
+    description: "Join us in your best contemporary evening attire.",
     palette: [],
     outfits: [
       { tag: "Women", name: "Champagne satin gown",
@@ -108,8 +120,9 @@ function scheduledCelebration(
   celebration: (typeof wardrobe)[number],
   ceremony: string,
   note?: string,
+  title = celebration.title,
 ): WeddingEvent {
-  const { start, time, title } = celebration;
+  const { start, time } = celebration;
   return { start, time, title, ceremony, note };
 }
 
@@ -120,7 +133,7 @@ export const weddingDays: { date: string; day: string; events: WeddingEvent[] }[
     events: [
       { start: celebrationStarts, time: "10:00 am", title: "Ganesh Sthapna / Mandap Muhrat" },
       scheduledCelebration(celebrations.carnival, "Haldi Carnival", "Followed by lunch"),
-      scheduledCelebration(celebrations.sangeet, "Sangeet", "Followed by dinner"),
+      scheduledCelebration(celebrations.sangeet, "Sangeet", "Followed by dinner", "DJ & Dance"),
     ],
   },
   {
@@ -130,7 +143,7 @@ export const weddingDays: { date: string; day: string; events: WeddingEvent[] }[
       { start: "2027-01-27T09:00:00+05:30", time: "9:00 am", title: "Baraat" },
       scheduledCelebration(celebrations.wedding, "Hastmelap", "Followed by lunch"),
       { start: "2027-01-27T14:30:00+05:30", time: "2:30 pm", title: "Grahshanti" },
-      scheduledCelebration(celebrations.gala, "Gala Dinner", "An evening to raise a toast to new beginnings."),
+      scheduledCelebration(celebrations.gala, "Gala Dinner", "An evening to raise a toast to new beginnings.", "An Evening to Remember"),
     ],
   },
 ];

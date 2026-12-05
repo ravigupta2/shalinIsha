@@ -26,7 +26,7 @@ const invitation = {
     ],
   },
   wedding: {
-    story: "Shalin was in London and Isha was in Indore when a work call brought us together. Soon we were calling just to hear each other’s voice. When Shalin returned to India, we finally met in Bharuch. Now our families are coming together, and we’d love you there with us.",
+    story: "Shalin was in London and Isha was in Indore when a work call brought them together. Soon they were calling just to hear each other’s voice. When Shalin returned to India, they finally met in Bharuch. Now their families are coming together, and we’d love you there with us.",
     programmeTitle: "wedding celebrations",
     wardrobe,
   },

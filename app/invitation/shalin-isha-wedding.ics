@@ -56,26 +56,24 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:si-sangeet@ravicorporation.in
-DTSTAMP:20261127T000000Z
+DTSTAMP:20261205T000000Z
+SEQUENCE:1
 DTSTART:20270126T140000Z
 DTEND:20270126T180000Z
-SUMMARY:Shalin & Isha – Midnight Masquerade (Sangeet)
+SUMMARY:Shalin & Isha – DJ & Dance (Sangeet)
 LOCATION:Kesar Bagh Palace\, Chittorgarh\, Village - Barada\, Near Kendriy
  a Vidhyalya - 312001
-DESCRIPTION:Midnight Masquerade (Sangeet)\, 7:30 pm onwards\, followed by 
- dinner.
+DESCRIPTION:DJ & Dance (Sangeet)\, 7:30 pm onwards\, followed by dinner.
 URL:{{invitationUrl}}
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Shalin & Isha – Midnight Masquerade (Sangeet) tomorrow (7:30
-  pm)
+DESCRIPTION:Shalin & Isha – DJ & Dance (Sangeet) tomorrow (7:30 pm)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT45M
 ACTION:DISPLAY
-DESCRIPTION:Shalin & Isha – Midnight Masquerade (Sangeet) in 45 minutes 
- (7:30 pm)
+DESCRIPTION:Shalin & Isha – DJ & Dance (Sangeet) in 45 minutes (7:30 pm)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT

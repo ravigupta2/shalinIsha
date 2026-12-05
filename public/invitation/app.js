@@ -351,17 +351,7 @@
   // One button adds every event (each with its own time and reminders
   // 1 day and 45 minutes before) to the phone's own calendar app.
   const ICON_BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>';
-  const fmtTime = t => { let [h, m] = t.slice(11).split(":").map(Number); const ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12; return h + ":" + String(m).padStart(2, "0") + " " + ap; };
   const EVENTS = SITE.EVENTS || [];
-  // each event shows its own start – end time
-  $$("[data-ev]").forEach(host => {
-    const ev = EVENTS.find(e => e.id === host.dataset.ev);
-    if (!ev) return;
-    const range = document.createElement("p");
-    range.className = "ev-range";
-    range.textContent = fmtTime(ev.start) + (ev.onwards ? " onwards" : " – " + fmtTime(ev.end));
-    (host.matches("li") ? host.querySelector(":scope > div") : host).append(range);
-  });
   const allBox = $("#remindAll");
   if (allBox && EVENTS.length) {
     // iPhone / iPad / Mac Safari: the .ics opens straight in Apple Calendar ("Add All"),
@@ -388,176 +378,12 @@
   }
 
   /* ================================================================
-     PETAL SHOWER — rose and marigold petals when an RSVP is sent
-     ================================================================ */
-  const petalShower = (() => {
-    const COLORS = ["#f0b3c2", "#d97b98", "#c9577a", "#f2a33a", "#f6c453", "#fbd6de", "#e88a2e"];
-    let cv, ctx, parts = [], raf = 0, last = 0, W = 0, H = 0;
-    function tick(now) {
-      const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      ctx.clearRect(0, 0, W, H);
-      parts = parts.filter(p => p.y < H + 30);
-      for (const p of parts) {
-        p.y += p.vy * dt; p.ph += p.f * dt; p.r += p.vr * dt; p.flip += p.fs * dt;
-        const x = p.x + Math.sin(p.ph) * p.sway, s = p.s;
-        ctx.save();
-        ctx.translate(x, p.y); ctx.rotate(p.r);
-        ctx.scale(1, 0.25 + 0.75 * Math.abs(Math.cos(p.flip)));   // tumbling
-        ctx.globalAlpha = p.a;
-        ctx.fillStyle = p.c;
-        ctx.beginPath();                                          // teardrop petal
-        ctx.moveTo(0, -s);
-        ctx.bezierCurveTo(s * 0.95, -s * 0.45, s * 0.6, s * 0.75, 0, s);
-        ctx.bezierCurveTo(-s * 0.6, s * 0.75, -s * 0.95, -s * 0.45, 0, -s);
-        ctx.fill();
-        ctx.restore();
-      }
-      if (parts.length) raf = requestAnimationFrame(tick);
-      else { raf = 0; ctx.clearRect(0, 0, W, H); cv.hidden = true; }
-    }
-    return function burst() {
-      if (reduceMotion) return;
-      if (!cv) {
-        cv = document.createElement("canvas");
-        cv.className = "petal-canvas";
-        cv.setAttribute("aria-hidden", "true");
-        body.appendChild(cv);
-        ctx = cv.getContext("2d");
-      }
-      const dpr = Math.min(2, devicePixelRatio || 1);
-      W = innerWidth; H = innerHeight;
-      cv.width = W * dpr; cv.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cv.hidden = false;
-      const n = W < 760 ? 70 : 120;
-      for (let i = 0; i < n; i++) parts.push({
-        x: Math.random() * W, y: -20 - Math.random() * H * 0.55,
-        vy: 170 + Math.random() * 150, sway: 18 + Math.random() * 36, ph: Math.random() * 6.3, f: 1.2 + Math.random() * 1.6,
-        r: Math.random() * 6.3, vr: (Math.random() - 0.5) * 3.5, flip: Math.random() * 6.3, fs: 2 + Math.random() * 3,
-        s: 6 + Math.random() * 7, c: COLORS[i % COLORS.length], a: 0.75 + Math.random() * 0.25
-      });
-      if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
-    };
-  })();
-
-  /* ================================================================
-     RSVP
-     ================================================================ */
-  (function rsvp() {
-    const form = $("#rsvpForm");
-    const thanks = $("#rsvpThanks");
-    const guests = $("#rGuests");
-    const errForm = $("#errForm");
-    const reopen = $("#rsvpReopen");
-
-    $$(".stepper button").forEach(b => b.addEventListener("click", () => {
-      guests.value = Math.min(20, Math.max(1, (parseInt(guests.value, 10) || 1) + +b.dataset.step));
-    }));
-
-    function show(el, on) { el.hidden = !on; const f = el.closest(".field"); if (f) f.classList.toggle("has-error", on); }
-    const dateIn = $("#rDate");
-    dateIn.addEventListener("input", () => show($("#errDate"), false));
-    $("#rName").addEventListener("input", () => show($("#errName"), false));
-
-    // "2027-01-26" → "Tuesday, 26 January 2027" (parsed as a calendar date, no time-zone shift)
-    function prettyDate(v) {
-      const [y, m, d] = v.split("-").map(Number);
-      const dt = new Date(Date.UTC(y, m - 1, d));
-      return dt.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
-        .replace(/^(\w+) /, "$1, ");
-    }
-
-    form.addEventListener("submit", e => {
-      e.preventDefault();
-      errForm.hidden = true;
-      const name = $("#rName").value.trim();
-      const n = Math.min(20, Math.max(1, parseInt(guests.value, 10) || 1));
-      const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(dateIn.value);
-      show($("#errName"), !name);
-      show($("#errDate"), !dateOk);
-      if (!name) { $("#rName").focus(); return; }
-      if (!dateOk) { dateIn.focus(); return; }
-      const arrival = prettyDate(dateIn.value);
-
-      const number = String(SITE.WHATSAPP_NUMBER || "").replace(/\D/g, "");
-      if (!number) {
-        errForm.textContent = "RSVPs aren’t connected yet. Please check back soon.";
-        errForm.hidden = false;
-        console.warn("WHATSAPP_NUMBER is empty in config.js");
-        return;
-      }
-
-      // Celebrations the guest will be present for, worked out from their arrival date
-      const PROGRAMME = [
-        ["2027-01-26", "Tue 26 Jan", "10:00 am", "Ganesh Sthapna / Mandap Muhrat"],
-        ["2027-01-26", "Tue 26 Jan", "12:30 pm", "A Carnival of Colours – Haldi (followed by lunch)"],
-        ["2027-01-26", "Tue 26 Jan", "7:30 pm onwards", "Midnight Masquerade – Sangeet (followed by dinner)"],
-        ["2027-01-27", "Wed 27 Jan", "9:00 am", "Baraat"],
-        ["2027-01-27", "Wed 27 Jan", "11:30 am", "The Royal Vows – Hastmelap (followed by lunch)"],
-        ["2027-01-27", "Wed 27 Jan", "2:30 pm", "Grahshanti"],
-        ["2027-01-27", "Wed 27 Jan", "8:00 pm onwards", "The Grand Finale – Gala Dinner"],
-        ["2027-01-31", "Sun 31 Jan", "7:30 pm onwards", "Wedding Reception – Adenium (SUVIK), Bharuch"]
-      ];
-      const attending = PROGRAMME.filter(ev => ev[0] >= dateIn.value);
-      const people = n === 1 ? "1 person" : n + " people";
-
-      const lines = [
-        "*RSVP – Shalin & Isha's Wedding*",
-        "",
-        "Namaste! Thank you for the lovely invitation. Here are my RSVP details:",
-        "",
-        "*Name:* " + name,
-        "*Number of people:* " + (n === 1 ? "1 (just me)" : people + " (including me)"),
-        "*Arriving on:* " + arrival,
-        "",
-        attending.length ? "*Celebrations we'll be there for:*" : "*Note:* this arrival date is after the celebrations.",
-        ...attending.map(ev => "• " + ev[1] + ", " + ev[2] + " – " + ev[3]),
-        "",
-        "*Wedding:* 26–27 January 2027",
-        "Kesar Bagh Palace, Chittorgarh, Village - Barada, Near Kendriya Vidhyalya - 312001",
-        "*Reception:* Sunday, 31 January 2027, 7:30 pm onwards",
-        "Adenium (SUVIK), Bharuch",
-        "",
-        "Invitation: " + SITE.SITE_URL,
-        "",
-        "Looking forward to celebrating with you!",
-        "– " + name
-      ];
-      const url = "https://wa.me/" + number + "?text=" + encodeURIComponent(lines.join("\n"));
-
-      // Opened inside the tap so it isn't blocked; fall back to the same tab if it is.
-      const w = window.open(url, "_blank");
-      if (w) { try { w.opener = null; } catch (_) {} } else location.href = url;
-      petalShower();
-      celebrateOnReturn = true;   // shower again when they come back from WhatsApp
-
-      reopen.href = url;
-      $("#thanksName").textContent = ", " + name.split(" ")[0];
-      form.hidden = true; thanks.hidden = false; thanks.focus({ preventScroll: true });
-      thanks.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-    });
-
-    let celebrateOnReturn = false;
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && celebrateOnReturn) {
-        celebrateOnReturn = false;
-        setTimeout(petalShower, 350);
-      }
-    });
-
-    $("#rsvpAgain").addEventListener("click", () => {
-      form.reset(); guests.value = 1;
-      thanks.hidden = true; form.hidden = false; $("#rName").focus();
-    });
-  })();
-
-  /* ================================================================
      GOLD THREAD — draws down the page as you scroll and ties a knot
-     (gathbandhan) above "Kindly reply".
+     (gathbandhan) above the countdown.
      ================================================================ */
   (function goldThread() {
-    const main = $("#top"), start = $("#story"), rsvp = $("#rsvp");
-    if (!main || !start || !rsvp) return;
+    const main = $("#top"), start = $("#story"), countdown = $("#countdown");
+    if (!main || !start || !countdown) return;
     const NS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", "thread");
@@ -585,11 +411,11 @@
       const amp = narrow ? 3 : 7;
       const xAt = y => x0 + amp * Math.sin((y - y0) / 170);
       const y0 = yIn(start) + 24;
-      const rTop = yIn(rsvp);
-      const head = rsvp.querySelector(".eyebrow");
+      const countdownTop = yIn(countdown);
+      const head = countdown.querySelector(".eyebrow");
       const a = narrow ? 34 : 42, cx = W / 2;
-      const ky = (head ? yIn(head) : rTop + 60) - 26;          // knot sits just above "Kindly reply"
-      const yEnd = Math.min(rTop - 40, ky - 110);
+      const ky = (head ? yIn(head) : countdownTop + 60) - 26;
+      const yEnd = Math.min(countdownTop - 40, ky - 110);
 
       pts = [];
       for (let y = y0; y <= yEnd; y += 20) pts.push([xAt(y), y]);

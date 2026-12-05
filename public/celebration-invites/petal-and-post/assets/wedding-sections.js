@@ -66,12 +66,12 @@ export function WeddingLooks({ events, Rail }) {
   const [saved, setSaved] = React.useState(readPlanner);
   const event = events[selected];
   const rail = React.useRef(null);
-  const outfits = React.useMemo(() => event.outfits.map(({ tag, name, description }) => ({
+  const outfits = React.useMemo(() => event.outfits.map(({ tag, name, description, image }) => ({
     id: tag.toLowerCase(),
     tag,
     name,
     description,
-    image: wardrobeImages + event.theme + "-" + tag.toLowerCase() + ".webp",
+    image: wardrobeImages + (image ?? event.theme + "-" + tag.toLowerCase() + ".webp"),
   })), [event]);
   const scrollIndex = useRailScroll(rail, outfits.length, event);
   const savedId = previousLooks[saved[event.event]] ?? saved[event.event];
@@ -110,9 +110,8 @@ export function WeddingLooks({ events, Rail }) {
       h("div", { className: "edit-heading" },
         h("p", { className: "tiny-label" }, event.event),
         h("h3", null, event.title),
-        event.subtitle && h("p", { className: "edit-subtitle" }, event.subtitle),
-        h("h4", null, h("span", null, "Dress code"), event.dressCode),
-        h("p", { className: "wardrobe-note" }, event.description)
+        event.dressCode && h("h4", null, h("span", null, "Dress code"), event.dressCode),
+        event.description && h("p", { className: "wardrobe-note" }, event.description)
       ),
       event.palette.length > 0 && h("ul", { className: "edit-palette", "aria-label": "Dress code colours" },
         event.palette.map(([name, hex]) => h("li", { key: name },
@@ -133,7 +132,8 @@ export function WeddingLooks({ events, Rail }) {
             savedId === outfit.id ? "Look saved" : "Save this look")
         )
       ))
-    )
+    ),
+    h("p", { className: "wardrobe-note edit-closing" }, "We would love the theme, but wear what makes you feel your best.")
   );
 }
 

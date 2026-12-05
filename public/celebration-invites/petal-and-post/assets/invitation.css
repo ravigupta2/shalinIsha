@@ -31,9 +31,10 @@
 .story-art .landscape-frame img {
   object-position: center 64%;
 }
+.wardrobe .edit-closing { margin-top: 2rem; }
 .wardrobe .wardrobe-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   width: min(100%, 58rem);
   max-width: none;
 }
