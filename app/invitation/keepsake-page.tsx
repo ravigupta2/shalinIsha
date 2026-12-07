@@ -16,7 +16,6 @@ const invitation = {
   reception,
   weddingDays,
   photo: "/images/shalin-isha-pavilion.webp",
-  calendarUrl: "/cal/shalin-isha-wedding.ics",
   autoplayMusic: true,
   data: {
     names: "Shalin & Isha",
@@ -37,7 +36,11 @@ export async function generateKeepsakeMetadata(): Promise<Metadata> {
 }
 
 export function KeepsakePage({ theme }: { theme: keyof typeof soundtracks }) {
-  const config = { ...invitation, theme, music: soundtracks[theme] };
+  const version = theme === "midnight" ? "v2" : "v3";
+  const config = {
+    ...invitation, theme, music: soundtracks[theme],
+    calendarUrl: `/cal/shalin-isha-wedding.ics?version=${version}`,
+  };
 
   return (
     <>

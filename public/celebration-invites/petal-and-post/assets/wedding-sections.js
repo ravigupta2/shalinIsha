@@ -66,8 +66,8 @@ export function WeddingLooks({ events, Rail }) {
   const [saved, setSaved] = React.useState(readPlanner);
   const event = events[selected];
   const rail = React.useRef(null);
-  const outfits = React.useMemo(() => event.outfits.map(({ tag, name, description, image }) => ({
-    id: tag.toLowerCase(),
+  const outfits = React.useMemo(() => event.outfits.map(({ id, tag, name, description, image }) => ({
+    id: id ?? tag.toLowerCase(),
     tag,
     name,
     description,
